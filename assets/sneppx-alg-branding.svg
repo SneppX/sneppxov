@@ -1,55 +1,160 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1600 900"
+  role="img"
+  aria-labelledby="title desc"
+>
   <title id="title">SneppX-ALG — Native machine-learning framework</title>
-  <desc id="desc">A layered, luminous violet 3D framework stack showing the native C and C++ core, Python tensor and autograd APIs, neural-network components, and interactive documentation. Alpha software.</desc>
+  <desc id="desc">
+    A layered, luminous violet 3D framework stack showing the native C and C++ core, Python tensor
+    and autograd APIs, neural-network components, and interactive documentation. Alpha software.
+  </desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080817"/><stop offset=".55" stop-color="#100b29"/><stop offset="1" stop-color="#070713"/></linearGradient>
-    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6b5ff"/><stop offset=".48" stop-color="#934cff"/><stop offset="1" stop-color="#4d20c9"/></linearGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a66bff" stop-opacity=".32"/><stop offset="1" stop-color="#30106f" stop-opacity=".12"/></linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6d38ff" stop-opacity=".2"/><stop offset=".5" stop-color="#e1baff"/><stop offset="1" stop-color="#6d38ff" stop-opacity=".2"/></linearGradient>
-    <radialGradient id="halo"><stop stop-color="#873dff" stop-opacity=".34"/><stop offset="1" stop-color="#873dff" stop-opacity="0"/></radialGradient>
-    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#a27aff" stroke-opacity=".09"/></pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#080817" />
+      <stop offset=".55" stop-color="#100b29" />
+      <stop offset="1" stop-color="#070713" />
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d6b5ff" />
+      <stop offset=".48" stop-color="#934cff" />
+      <stop offset="1" stop-color="#4d20c9" />
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a66bff" stop-opacity=".32" />
+      <stop offset="1" stop-color="#30106f" stop-opacity=".12" />
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#6d38ff" stop-opacity=".2" />
+      <stop offset=".5" stop-color="#e1baff" />
+      <stop offset="1" stop-color="#6d38ff" stop-opacity=".2" />
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#873dff" stop-opacity=".34" />
+      <stop offset="1" stop-color="#873dff" stop-opacity="0" />
+    </radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="13" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#a27aff" stroke-opacity=".09" />
+    </pattern>
   </defs>
-  <rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#grid)"/>
-  <ellipse cx="800" cy="480" rx="590" ry="390" fill="url(#halo)"/>
-  <g fill="none" stroke="#8c54ff" stroke-opacity=".35"><ellipse cx="800" cy="490" rx="580" ry="190" transform="rotate(-12 800 490)"/><ellipse cx="800" cy="490" rx="470" ry="145" transform="rotate(13 800 490)"/></g>
-  <g opacity=".5" fill="#b98bff"><circle cx="240" cy="350" r="4"/><circle cx="1370" cy="540" r="4"/><circle cx="1240" cy="250" r="3"/><circle cx="390" cy="690" r="3"/></g>
+  <rect width="1600" height="900" fill="url(#bg)" />
+  <rect width="1600" height="900" fill="url(#grid)" />
+  <ellipse cx="800" cy="480" rx="590" ry="390" fill="url(#halo)" />
+  <g fill="none" stroke="#8c54ff" stroke-opacity=".35">
+    <ellipse cx="800" cy="490" rx="580" ry="190" transform="rotate(-12 800 490)" />
+    <ellipse cx="800" cy="490" rx="470" ry="145" transform="rotate(13 800 490)" />
+  </g>
+  <g opacity=".5" fill="#b98bff">
+    <circle cx="240" cy="350" r="4" />
+    <circle cx="1370" cy="540" r="4" />
+    <circle cx="1240" cy="250" r="3" />
+    <circle cx="390" cy="690" r="3" />
+  </g>
   <g font-family="Inter,Segoe UI,Arial,sans-serif">
     <g transform="translate(105 74)">
-      <path d="M0 55 52 0h98l-40 42H61L28 77h72l-43 43H-42z" fill="url(#violet)" transform="translate(45 0) scale(.75)"/>
-      <text x="175" y="70" fill="#f8f5ff" font-size="66" font-weight="800" letter-spacing="-2">SneppX-<tspan fill="#b27aff">ALG</tspan></text>
-      <text x="178" y="112" fill="#c7b9e6" font-size="21" letter-spacing="5">NATIVE MACHINE-LEARNING FRAMEWORK</text>
+      <path
+        d="M0 55 52 0h98l-40 42H61L28 77h72l-43 43H-42z"
+        fill="url(#violet)"
+        transform="translate(45 0) scale(.75)"
+      />
+      <text x="175" y="70" fill="#f8f5ff" font-size="66" font-weight="800" letter-spacing="-2">
+        SneppX-
+        <tspan fill="#b27aff">ALG</tspan>
+      </text>
+      <text x="178" y="112" fill="#c7b9e6" font-size="21" letter-spacing="5">
+        NATIVE MACHINE-LEARNING FRAMEWORK
+      </text>
     </g>
     <g transform="translate(800 470)" filter="url(#glow)">
-      <path d="M-270 155 0 45 270 155 0 265Z" fill="#1b1240" stroke="#a56bff" stroke-width="3"/>
-      <path d="M-270 155V185L0 295V265Z" fill="#170d37" stroke="#7542db" stroke-width="2"/>
-      <path d="M270 155V185L0 295V265Z" fill="#24104f" stroke="#7542db" stroke-width="2"/>
-      <path d="M-235 60 0 -35 235 60 0 155Z" fill="url(#glass)" stroke="#c9a4ff" stroke-width="3"/>
-      <path d="M-235 60V80L0 175V155Z" fill="#2d155f" stroke="#8c55ec" stroke-width="2"/>
-      <path d="M235 60V80L0 175V155Z" fill="#36146c" stroke="#8c55ec" stroke-width="2"/>
-      <path d="M-200 -38 0 -118 200 -38 0 42Z" fill="url(#glass)" stroke="#d5b8ff" stroke-width="3"/>
-      <path d="M-200 -38V-18L0 62V42Z" fill="#32136d" stroke="#a66aff" stroke-width="2"/>
-      <path d="M200 -38V-18L0 62V42Z" fill="#481c89" stroke="#a66aff" stroke-width="2"/>
-      <path d="M-140 -130 0 -186 140 -130 0 -74Z" fill="#35136f" stroke="#e0caff" stroke-width="3"/>
-      <path d="M-140 -130V-111L0 -55V-74Z" fill="#4b1e96" stroke="#a86cff" stroke-width="2"/>
-      <path d="M140 -130V-111L0 -55V-74Z" fill="#6125b5" stroke="#a86cff" stroke-width="2"/>
-      <path d="M-75 -220 0 -250 75 -220 0 -190Z" fill="url(#violet)" stroke="#f1ddff" stroke-width="3"/>
-      <path d="M-75 -220V-205L0 -175V-190Z" fill="#6b31c6"/><path d="M75 -220V-205L0 -175V-190Z" fill="#8b49ee"/>
-      <g fill="none" stroke="#d6baff" stroke-opacity=".7" stroke-width="1.5"><path d="M-170 60 0 130 170 60"/><path d="M-210 155 0 240 210 155"/><path d="M-95 -38 0 0 95 -38"/></g>
-      <text x="0" y="-211" text-anchor="middle" fill="#fff" font-size="27" font-weight="800">S</text>
+      <path d="M-270 155 0 45 270 155 0 265Z" fill="#1b1240" stroke="#a56bff" stroke-width="3" />
+      <path d="M-270 155V185L0 295V265Z" fill="#170d37" stroke="#7542db" stroke-width="2" />
+      <path d="M270 155V185L0 295V265Z" fill="#24104f" stroke="#7542db" stroke-width="2" />
+      <path d="M-235 60 0 -35 235 60 0 155Z" fill="url(#glass)" stroke="#c9a4ff" stroke-width="3" />
+      <path d="M-235 60V80L0 175V155Z" fill="#2d155f" stroke="#8c55ec" stroke-width="2" />
+      <path d="M235 60V80L0 175V155Z" fill="#36146c" stroke="#8c55ec" stroke-width="2" />
+      <path
+        d="M-200 -38 0 -118 200 -38 0 42Z"
+        fill="url(#glass)"
+        stroke="#d5b8ff"
+        stroke-width="3"
+      />
+      <path d="M-200 -38V-18L0 62V42Z" fill="#32136d" stroke="#a66aff" stroke-width="2" />
+      <path d="M200 -38V-18L0 62V42Z" fill="#481c89" stroke="#a66aff" stroke-width="2" />
+      <path
+        d="M-140 -130 0 -186 140 -130 0 -74Z"
+        fill="#35136f"
+        stroke="#e0caff"
+        stroke-width="3"
+      />
+      <path d="M-140 -130V-111L0 -55V-74Z" fill="#4b1e96" stroke="#a86cff" stroke-width="2" />
+      <path d="M140 -130V-111L0 -55V-74Z" fill="#6125b5" stroke="#a86cff" stroke-width="2" />
+      <path
+        d="M-75 -220 0 -250 75 -220 0 -190Z"
+        fill="url(#violet)"
+        stroke="#f1ddff"
+        stroke-width="3"
+      />
+      <path d="M-75 -220V-205L0 -175V-190Z" fill="#6b31c6" />
+      <path d="M75 -220V-205L0 -175V-190Z" fill="#8b49ee" />
+      <g fill="none" stroke="#d6baff" stroke-opacity=".7" stroke-width="1.5">
+        <path d="M-170 60 0 130 170 60" />
+        <path d="M-210 155 0 240 210 155" />
+        <path d="M-95 -38 0 0 95 -38" />
+      </g>
+      <text x="0" y="-211" text-anchor="middle" fill="#fff" font-size="27" font-weight="800">
+        S
+      </text>
     </g>
     <g fill="#17102f" stroke="#a979ff" stroke-width="1.5">
-      <rect x="86" y="315" width="360" height="92" rx="18"/><rect x="1154" y="315" width="360" height="92" rx="18"/>
-      <rect x="86" y="595" width="360" height="92" rx="18"/><rect x="1154" y="595" width="360" height="92" rx="18"/>
+      <rect x="86" y="315" width="360" height="92" rx="18" />
+      <rect x="1154" y="315" width="360" height="92" rx="18" />
+      <rect x="86" y="595" width="360" height="92" rx="18" />
+      <rect x="1154" y="595" width="360" height="92" rx="18" />
     </g>
     <g fill="#f6f0ff" font-size="23" font-weight="700">
-      <text x="145" y="369">C / C++ NATIVE CORE</text><text x="1215" y="369">PYTHON • TENSORS • AUTOGRAD</text>
-      <text x="145" y="649">MODULES • LOSSES • OPTIMIZERS</text><text x="1215" y="649">INTERACTIVE DOCUMENTATION</text>
+      <text x="145" y="369">C / C++ NATIVE CORE</text>
+      <text x="1215" y="369">PYTHON • TENSORS • AUTOGRAD</text>
+      <text x="145" y="649">MODULES • LOSSES • OPTIMIZERS</text>
+      <text x="1215" y="649">INTERACTIVE DOCUMENTATION</text>
     </g>
-    <g stroke="#bd91ff" stroke-width="2" fill="none"><path d="M446 360H570L630 405"/><path d="M1154 360H1030L970 405"/><path d="M446 640H570L625 590"/><path d="M1154 640H1030L975 590"/></g>
-    <g fill="#e5d4ff"><circle cx="630" cy="405" r="5"/><circle cx="970" cy="405" r="5"/><circle cx="625" cy="590" r="5"/><circle cx="975" cy="590" r="5"/></g>
-    <g transform="translate(685 765)"><rect width="230" height="62" rx="31" fill="#180d37" stroke="#b782ff" stroke-width="2"/><text x="115" y="40" text-anchor="middle" fill="#e6d3ff" font-size="22" font-weight="800" letter-spacing="7">ALPHA</text></g>
-    <text x="800" y="865" fill="#c8b5eb" font-size="18" text-anchor="middle" letter-spacing="8">BUILD  •  TRAIN  •  EXPLORE</text>
+    <g stroke="#bd91ff" stroke-width="2" fill="none">
+      <path d="M446 360H570L630 405" />
+      <path d="M1154 360H1030L970 405" />
+      <path d="M446 640H570L625 590" />
+      <path d="M1154 640H1030L975 590" />
+    </g>
+    <g fill="#e5d4ff">
+      <circle cx="630" cy="405" r="5" />
+      <circle cx="970" cy="405" r="5" />
+      <circle cx="625" cy="590" r="5" />
+      <circle cx="975" cy="590" r="5" />
+    </g>
+    <g transform="translate(685 765)">
+      <rect width="230" height="62" rx="31" fill="#180d37" stroke="#b782ff" stroke-width="2" />
+      <text
+        x="115"
+        y="40"
+        text-anchor="middle"
+        fill="#e6d3ff"
+        font-size="22"
+        font-weight="800"
+        letter-spacing="7"
+      >
+        ALPHA
+      </text>
+    </g>
+    <text x="800" y="865" fill="#c8b5eb" font-size="18" text-anchor="middle" letter-spacing="8">
+      BUILD • TRAIN • EXPLORE
+    </text>
   </g>
 </svg>
