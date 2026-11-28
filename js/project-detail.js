@@ -4,7 +4,8 @@
     description = document.getElementById('projectDescription'),
     category = document.getElementById('projectCategory'),
     actions = document.getElementById('projectActions'),
-    references = document.getElementById('projectReferences');
+    references = document.getElementById('projectReferences'),
+    showcase = document.getElementById('algShowcase');
   if (!name || !description || !actions || !references) return;
   var id = new URLSearchParams(window.location.search).get('id');
   function makeLink(label, value, external) {
@@ -31,6 +32,7 @@
     name.textContent = item.name;
     description.textContent = item.description;
     category.textContent = item.category;
+    if (showcase) showcase.hidden = item.id !== 'sneppx-alg';
     var repo = makeLink('Open source repository', item.repository, true);
     if (repo) actions.append(repo);
     var website = makeLink('Project website', item.website, true);
@@ -74,5 +76,6 @@
       description.textContent = error.message;
       actions.replaceChildren();
       references.replaceChildren();
+      if (showcase) showcase.hidden = true;
     });
 })();
