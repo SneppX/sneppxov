@@ -1,6 +1,6 @@
 // PWA service worker. Bump the cache version when the offline shell changes.
 const CACHE_PREFIX = 'sneppxov-';
-const CACHE_NAME = `${CACHE_PREFIX}v11`;
+const CACHE_NAME = 'sneppxov-v11';
 const ASSETS = [
   './',
   'index.html',
