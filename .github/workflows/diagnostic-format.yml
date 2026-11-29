@@ -1,0 +1,42 @@
+name: Diagnostic Prettier formatter
+
+on:
+  push:
+    branches: ["diagnostics/sneppxov-cache-format"]
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.11"
+      - name: Install Ruff
+        run: python -m pip install --disable-pip-version-check ruff==0.14.4
+      - name: Format tracked web files
+        run: npx --yes prettier@3.6.2 --write "**/*.{html,css,js,json,md,yml,yaml}"
+      - name: Format SVG assets
+        run: npx --yes prettier@3.6.2 --write "**/*.svg" --parser html
+      - name: Format Python scripts
+        run: ruff format scripts
+      - name: Commit formatting changes
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "No formatting changes required."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit -m "style: format service worker isolation changes"
+          git push origin HEAD:diagnostics/sneppxov-cache-format
