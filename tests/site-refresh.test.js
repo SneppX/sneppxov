@@ -111,7 +111,7 @@ test('VSTodo adoption guide documents the verified non-destructive workflow', ()
 test('VSTodo adoption guide is indexed, cached offline, and included in the sitemap', () => {
   assert.ok(read('js/site.js').includes("['VSTodo Git adoption and migration', 'vstodo.html']"));
   assert.ok(read('sw.js').includes("'vstodo.html'"));
-  assert.ok(read('sw.js').includes('sneppxov-v10'));
+  assert.ok(read('sw.js').includes('sneppxov-v11'));
   assert.ok(read('sitemap.xml').includes('https://sneppx.github.io/sneppxov/vstodo.html'));
 });
 
@@ -131,7 +131,7 @@ test('VSTodo architecture and Git reconciliation guide are linked and cached off
     ),
   );
   assert.ok(read('sw.js').includes("'vstodo-architecture.html'"));
-  assert.ok(read('sw.js').includes('sneppxov-v10'));
+  assert.ok(read('sw.js').includes('sneppxov-v11'));
   assert.ok(
     read('sitemap.xml').includes('https://sneppx.github.io/sneppxov/vstodo-architecture.html'),
   );
