@@ -1,30 +1,27 @@
 name: Format and verify codebase
 
 on:
-  workflow_run:
-    workflows: ["Validate website catalogs"]
-    types: [completed]
-    branches: [main]
+  push:
+    branches: [main, "validation/**"]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
-  actions: write
-  contents: write
+  contents: read
 
 concurrency:
-  group: format-codebase-main
-  cancel-in-progress: false
+  group: format-codebase-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   format-and-verify:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Check out the current main branch
+      - name: Check out the candidate commit
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
-          ref: main
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Check out core repository
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
@@ -42,20 +39,14 @@ jobs:
       - name: Install Ruff
         run: python -m pip install --disable-pip-version-check ruff==0.14.4
 
-      - name: Format web and documentation files
-        run: npx --yes prettier@3.6.2 --write "**/*.{html,css,js,json,md,yml,yaml}"
+      - name: Check web and documentation formatting
+        run: npx --yes prettier@3.6.2 --check "**/*.{html,css,js,json,md,yml,yaml}"
 
-      - name: Format SVG assets
-        run: npx --yes prettier@3.6.2 --write "**/*.svg" --parser html
+      - name: Check SVG formatting
+        run: npx --yes prettier@3.6.2 --check "**/*.svg" --parser html
 
-      - name: Format Python files
-        run: ruff format scripts
-
-      - name: Check formatting
-        run: |
-          npx --yes prettier@3.6.2 --check "**/*.{html,css,js,json,md,yml,yaml}"
-          npx --yes prettier@3.6.2 --check "**/*.svg" --parser html
-          ruff format --check scripts
+      - name: Check Python formatting
+        run: ruff format --check scripts
 
       - name: Lint Python
         run: ruff check scripts
@@ -74,51 +65,3 @@ jobs:
 
       - name: Check patch whitespace
         run: git diff --check
-
-      - name: Commit verified formatting changes
-        id: commit
-        run: |
-          set -euo pipefail
-          if [ -n "$(git status --porcelain -- . ':!sneppx-alg' ':!.github/workflows')" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add --all -- . ':!sneppx-alg' ':!.github/workflows'
-            git commit -m "style: format and standardize the entire codebase"
-            git push origin HEAD:main
-          else
-            echo "The codebase is already formatted."
-          fi
-          git fetch origin main
-          formatted_sha="$(git rev-parse HEAD)"
-          main_sha="$(git rev-parse origin/main)"
-          if [[ "$formatted_sha" != "$main_sha" ]]; then
-            echo "main advanced during formatting verification; refusing to validate a stale commit."
-            exit 1
-          fi
-          echo "formatted_sha=$formatted_sha" >> "$GITHUB_OUTPUT"
-
-      - name: Validate the exact main commit after publication
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FORMATTED_SHA: ${{ steps.commit.outputs.formatted_sha }}
-        run: |
-          set -euo pipefail
-          started_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          gh workflow run validate-site.yml --repo "$GITHUB_REPOSITORY" --ref main
-
-          run_id=""
-          for attempt in $(seq 1 90); do
-            run_id="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow validate-site.yml --branch main --limit 20 --json databaseId,headSha,event,createdAt --jq '.[] | select(.headSha == "'"$FORMATTED_SHA"'" and .event == "workflow_dispatch" and .createdAt >= "'"$started_at"'") | .databaseId' | head -n1)"
-            if [[ -n "$run_id" ]]; then
-              break
-            fi
-            sleep 5
-          done
-
-          if [[ -z "$run_id" ]]; then
-            echo "No workflow_dispatch validation run found for $FORMATTED_SHA"
-            exit 1
-          fi
-
-          gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --exit-status
