@@ -27,7 +27,13 @@
         "label": "Security notes",
         "url": "security.html"
       }
-    ]
+    ],
+    "license": {
+      "software": "MIT OR Apache-2.0",
+      "documentation": "CC BY 4.0",
+      "policy": "https://github.com/SneppX/sneppx-alg/blob/main/docs/legal/licensing.md",
+      "licenseFile": "https://github.com/SneppX/sneppx-alg/blob/main/LICENSE"
+    }
   },
   {
     "id": "vstodo",

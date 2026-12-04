@@ -38,7 +38,12 @@ ruff format --check scripts
 
 ## License
 
-MIT
+SneppXOV's website source is licensed under MIT. This license applies to this repository's
+original code and text, not automatically to third-party dependencies, linked projects,
+logos, trademarks, or other separately attributed assets. Each linked repository defines
+its own licensing terms; see [SneppX-ALG's canonical license](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE)
+and [licensing policy](https://github.com/SneppX/sneppx-alg/blob/main/docs/legal/licensing.md)
+for that project's scope.
 
 ## Browser and accessibility tests
 

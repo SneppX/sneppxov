@@ -5,7 +5,10 @@
     category = document.getElementById('projectCategory'),
     actions = document.getElementById('projectActions'),
     references = document.getElementById('projectReferences'),
-    showcase = document.getElementById('algShowcase');
+    showcase = document.getElementById('algShowcase'),
+    licensePanel = document.getElementById('projectLicense'),
+    licenseSummary = document.getElementById('projectLicenseSummary'),
+    licenseLinks = document.getElementById('projectLicenseLinks');
   if (!name || !description || !actions || !references) return;
   var id = new URLSearchParams(window.location.search).get('id');
   function makeLink(label, value, external) {
@@ -33,6 +36,20 @@
     description.textContent = item.description;
     category.textContent = item.category;
     if (showcase) showcase.hidden = item.id !== 'sneppx-alg';
+    if (licensePanel && licenseSummary && licenseLinks) {
+      var license = item.license;
+      licensePanel.hidden = !license;
+      licenseLinks.replaceChildren();
+      if (license) {
+        licenseSummary.textContent =
+          'Software: ' + license.software + '. Eligible project-authored documentation: ' +
+          license.documentation + '. Third-party material and branding retain their own terms.';
+        var licenseFile = makeLink('Read the canonical license', license.licenseFile, true);
+        var policy = makeLink('Read the licensing policy', license.policy, true);
+        if (licenseFile) licenseLinks.append(licenseFile);
+        if (policy) licenseLinks.append(policy);
+      }
+    }
     var repo = makeLink('Open source repository', item.repository, true);
     if (repo) actions.append(repo);
     var website = makeLink('Project website', item.website, true);
@@ -77,5 +94,6 @@
       actions.replaceChildren();
       references.replaceChildren();
       if (showcase) showcase.hidden = true;
+      if (licensePanel) licensePanel.hidden = true;
     });
 })();
