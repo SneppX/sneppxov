@@ -39,7 +39,7 @@
     if (website) actions.append(website);
     references.replaceChildren();
     (Array.isArray(item.references) ? item.references : []).forEach(function (ref) {
-      var a = makeLink(ref.label, ref.url, false);
+      var a = makeLink(ref.label, ref.url, true);
       if (a) {
         var row = document.createElement('div');
         row.append(a);
